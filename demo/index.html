@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swarm Extension demo page</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; color: #1d1d1f; background: #f5f5f7; display: flex; }
+  aside { width: 180px; min-height: 100vh; background: #141416; color: #fff; padding: 18px 12px; position: sticky; top: 0; align-self: flex-start; }
+  .logo { display: flex; align-items: center; gap: 8px; font-weight: 700; margin-bottom: 22px; }
+  .logo i { width: 18px; height: 18px; border-radius: 5px; background: linear-gradient(135deg, #7b61ff, #1abcfe); }
+  aside a { display: block; color: #ccc; text-decoration: none; padding: 6px 10px; border-radius: 6px; margin-bottom: 4px; }
+  aside a.on { background: #2a2a2e; color: #fff; }
+  main { flex: 1; }
+  .top { display: flex; gap: 10px; padding: 12px 24px; background: #fff; border-bottom: 1px solid #e3e3e8; }
+  .top input { flex: 0 0 240px; border: 1px solid #d0d0d7; border-radius: 6px; padding: 6px 10px; font: inherit; }
+  .top button { background: #3b5bfd; color: #fff; border: 0; border-radius: 6px; padding: 6px 14px; font: inherit; font-weight: 600; }
+  .wrap { padding: 28px 24px 80px; max-width: 900px; }
+  h1 { font-size: 36px; margin: 0 0 14px; }
+  h2 { font-size: 26px; margin: 40px 0 12px; }
+  figure { float: right; width: 260px; margin: 0 0 16px 24px; background: #fff; border: 1px solid #e3e3e8; border-radius: 10px; padding: 8px; }
+  figure div { height: 130px; border-radius: 6px; background: linear-gradient(135deg, #7b5cf0, #2ab47a); }
+  figcaption { font-size: 12px; color: #777; margin-top: 6px; }
+  code { background: #ececf1; padding: 1px 5px; border-radius: 4px; }
+  .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: #3b5bfd; vertical-align: -1px; }
+  .cards { clear: both; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 26px; }
+  .card { background: #fff; border: 1px solid #e3e3e8; border-radius: 10px; padding: 16px; }
+  .tag { display: inline-block; font-size: 11px; background: #e8edff; color: #3b5bfd; padding: 1px 8px; border-radius: 99px; }
+  .card h3 { margin: 6px 0 2px; font-size: 16px; }
+  .card p { margin: 0; color: #666; font-size: 13px; }
+  ul.rows { list-style: none; padding: 0; margin: 0; }
+  ul.rows li { background: #fff; border: 1px solid #e3e3e8; border-radius: 8px; padding: 10px 14px; margin-bottom: 8px; display: flex; justify-content: space-between; }
+  hr { border: 0; border-top: 1px solid #d0d0d7; margin: 30px 0; }
+  .outline { border: 2px dashed #f24822; border-radius: 10px; padding: 18px; }
+</style>
+</head>
+<body>
+  <aside>
+    <div class="logo"><i></i>Acme</div>
+    <a class="on" href="#">Overview</a>
+    <a href="#">Projects</a>
+    <a href="#">Agents</a>
+    <a href="#">Settings</a>
+  </aside>
+  <main>
+    <div class="top"><input placeholder="Search…"><button>New project</button></div>
+    <div class="wrap">
+      <h1>Overview</h1>
+      <figure><div></div><figcaption>Floated figure: text should wrap around it.</figcaption></figure>
+      <p>This paragraph sits next to a floated figure. When rebuilt, its lines must still wrap around the figure instead of running underneath it, which needs nothing special here because the real page never moves.</p>
+      <p>A second paragraph with <b>bold</b>, <i>italic</i>, <a href="#">a link</a>, <code>inline code</code> and an <span class="dot"></span> icon.</p>
+      <div class="cards">
+        <div class="card"><span class="tag">New</span><h3>Routing</h3><p>Send each task to the best agent.</p></div>
+        <div class="card"><span class="tag">New</span><h3>Reviews</h3><p>Every change gets a second pair of eyes.</p></div>
+        <div class="card"><span class="tag">Beta</span><h3>Memory</h3><p>Agents remember what worked last time.</p></div>
+        <div class="card"><span class="tag">Beta</span><h3>Budgets</h3><p>Stop before the bill surprises anyone.</p></div>
+      </div>
+      <h2>Recent activity</h2>
+      <ul class="rows">
+        <li><span>Deploy to staging</span><span>2 min ago</span></li>
+        <li><span>Review: login form</span><span>14 min ago</span></li>
+        <li><span>New agent joined</span><span>1 h ago</span></li>
+        <li><span>Budget alert cleared</span><span>3 h ago</span></li>
+      </ul>
+      <hr>
+      <div class="outline"><h3>Outlined box</h3><p>Only a border, no fill: this one gets traced with the pen tool.</p></div>
+      <h2>Long section</h2>
+      <p>Scroll down and the swarm follows, calling in more cursors the faster you go. Press T for tour, 1 2 3 for speed, R to replay, G to go live, Esc to stop.</p>
+      <div class="cards">
+        <div class="card"><span class="tag">New</span><h3>Alpha</h3><p>One more card down the page.</p></div>
+        <div class="card"><span class="tag">New</span><h3>Bravo</h3><p>And another one beside it.</p></div>
+      </div>
+      <div style="height:500px"></div>
+      <p>The end.</p>
+    </div>
+  </main>
+  <script>
+    if (location.hash === '#run') setTimeout(() => { const s = document.createElement('script'); s.src = '../extension/swarm.js'; document.body.appendChild(s); }, 600);
+  </script>
+</body>
+</html>
