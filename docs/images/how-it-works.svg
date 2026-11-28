@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" width="900" height="330" role="img" aria-labelledby="t d">
+  <title id="t">How Swarm Extension works</title>
+  <desc id="d">Three steps: the real page, the page with its elements hidden but layout unchanged, then elements handed back one at a time while cursors build them.</desc>
+  <defs>
+    <symbol id="cur" viewBox="0 0 22 22"><path d="M3 2 L3 17.5 L7.3 13.6 L10.1 19.8 L12.9 18.6 L10.2 12.5 L16 12.3 Z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+    <g id="page">
+      <rect x="0" y="0" width="250" height="190" rx="10" fill="#f6f6f9" stroke="#d6d6de"/>
+      <rect x="0" y="0" width="250" height="26" rx="10" fill="#fff" stroke="#d6d6de"/>
+    </g>
+  </defs>
+  <rect width="900" height="330" rx="14" fill="#ffffff" stroke="#e1e1e8"/>
+  <g font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+    <!-- 1: real page -->
+    <g transform="translate(30,64)">
+      <use href="#page"/>
+      <rect x="16" y="42" width="120" height="14" rx="3" fill="#2b2b33"/>
+      <rect x="16" y="68" width="215" height="7" rx="3" fill="#8b8b96"/>
+      <rect x="16" y="82" width="190" height="7" rx="3" fill="#8b8b96"/>
+      <rect x="16" y="108" width="105" height="64" rx="7" fill="#fff" stroke="#d6d6de"/>
+      <rect x="130" y="108" width="105" height="64" rx="7" fill="#7b61ff" opacity=".85"/>
+    </g>
+    <text x="30" y="40" font-size="17" font-weight="700" fill="#1d1d1f">1. The real page</text>
+    <text x="30" y="276" font-size="13" fill="#555">Nothing is copied or redrawn.</text>
+    <text x="30" y="296" font-size="13" fill="#555">The page stays exactly where it is.</text>
+
+    <path d="M290 160 h30" stroke="#9a9aa6" stroke-width="2" fill="none"/><path d="M314 154 l8 6 l-8 6" stroke="#9a9aa6" stroke-width="2" fill="none"/>
+
+    <!-- 2: hidden -->
+    <g transform="translate(325,64)">
+      <use href="#page"/>
+      <g fill="none" stroke="#b9b9c6" stroke-dasharray="4 4">
+        <rect x="16" y="42" width="120" height="14" rx="3"/>
+        <rect x="16" y="68" width="215" height="7" rx="3"/>
+        <rect x="16" y="82" width="190" height="7" rx="3"/>
+        <rect x="16" y="108" width="105" height="64" rx="7"/>
+        <rect x="130" y="108" width="105" height="64" rx="7"/>
+      </g>
+    </g>
+    <text x="325" y="40" font-size="17" font-weight="700" fill="#1d1d1f">2. Hidden in place</text>
+    <text x="325" y="276" font-size="13" fill="#555">Each element gets visibility: hidden,</text>
+    <text x="325" y="296" font-size="13" fill="#555">so the layout does not move at all.</text>
+
+    <path d="M585 160 h30" stroke="#9a9aa6" stroke-width="2" fill="none"/><path d="M609 154 l8 6 l-8 6" stroke="#9a9aa6" stroke-width="2" fill="none"/>
+
+    <!-- 3: rebuilt -->
+    <g transform="translate(620,64)">
+      <use href="#page"/>
+      <rect x="16" y="42" width="120" height="14" rx="3" fill="#2b2b33"/>
+      <rect x="16" y="68" width="215" height="7" rx="3" fill="#8b8b96"/>
+      <rect x="16" y="82" width="120" height="7" rx="3" fill="#c9c9d3"/>
+      <rect x="16" y="108" width="105" height="64" rx="7" fill="#fff" stroke="#d6d6de"/>
+      <rect x="130" y="108" width="105" height="64" rx="7" fill="rgba(13,153,255,.1)" stroke="#0d99ff"/>
+      <rect x="148" y="122" width="40" height="10" rx="5" fill="#c9c9d3"/>
+      <rect x="148" y="140" width="70" height="8" rx="3" fill="#c9c9d3"/>
+      <use href="#cur" x="140" y="70" width="22" height="22" color="#FF1744"/>
+      <use href="#cur" x="190" y="150" width="22" height="22" color="#00B8D4"/>
+      <use href="#cur" x="70" y="140" width="22" height="22" color="#D500F9"/>
+    </g>
+    <text x="620" y="40" font-size="17" font-weight="700" fill="#1d1d1f">3. Handed back piece by piece</text>
+    <text x="620" y="276" font-size="13" fill="#555">Cursors drag out blocks, show skeleton</text>
+    <text x="620" y="296" font-size="13" fill="#555">loaders and type the text back in.</text>
+  </g>
+</svg>
