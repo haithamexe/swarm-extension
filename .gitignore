@@ -13,3 +13,7 @@ Thumbs.db
 # local tooling
 .claude/
 *.log
+
+# local tooling notes (not part of the project)
+CLAUDE.local.md
+.dx/
